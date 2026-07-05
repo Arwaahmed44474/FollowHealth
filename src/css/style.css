@@ -1,0 +1,14 @@
+.loading {
+  display:none
+}
+
+@media (max-width: 1024px) {
+    #sidebar.show {
+        transform: translateX(0);
+    }
+    #sidebar-overlay.show {
+        opacity: 1;
+        visibility: visible;
+        display: block;
+    }
+}
