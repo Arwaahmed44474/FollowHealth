@@ -331,7 +331,6 @@ function displayLoogFood() {
     let totalCaloriesPresentage = 0, totalCarbPresentage = 0, totalFatPresentage = 0, totalProtinPresentage = 0;
     let cartona = '';
 
-
     console.log(arrLoggItems)
     for (let i = 0; i < arrLoggItems.length; i++){
         totalCalories += arrLoggItems[i].calories;
@@ -581,6 +580,7 @@ productSearchBtn.addEventListener('click', async () => {
 productCodeInputBtn.addEventListener('click', async () => {
     let code = productCodeInput.value;
     await productClass.searchProductCode(code);
+    console.log(code)
 });
 
 productCatBtns.forEach((btn) => { 

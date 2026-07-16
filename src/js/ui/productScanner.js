@@ -27,7 +27,8 @@ export default class Product {
     async getProducteCode(URL) {
         try {
             let respons = await fetch(URL);
-            let data = await respons.json();            
+          let data = await respons.json(); 
+          console.log('a',data.result)
             return data.result;
         } catch (error) {
             console.log(error);
@@ -41,10 +42,12 @@ export default class Product {
         } 
     }
     async searchProductCode(code) {
-        this.productSearchArr = await this.getProducteCode(this.bultiApiByBarCode(code));
+      this.productSearchArr = await this.getProducteCode(this.bultiApiByBarCode(code));
+      console.log('codArr',this.productSearchArr[0])
         if (this.productSearchArr.length !== 0) {
-            this.displayProducts();
-        }         
+          this.displayProductsbyCode();
+      } 
+      
     }
     async searchProductByCat(cat) {
         this.productSearchArr  = await this.getProducte(this.bultiApiByCat(cat));
@@ -57,6 +60,12 @@ export default class Product {
         for (let i = 0; i < this.productSearchArr.length; i++){
             cartona += this.getProductCartona(this.productSearchArr[i]);
         }
+        
+        this.productContainer.innerHTML = cartona;
+        this.emptySearch.style.display = 'none';
+  }
+  displayProductsbyCode() {
+        let cartona = this.getProductCartona(this.productSearchArr);
         
         this.productContainer.innerHTML = cartona;
         this.emptySearch.style.display = 'none';
